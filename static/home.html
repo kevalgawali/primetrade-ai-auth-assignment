@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTrade AI</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+</head>
+<body>
+    <div class="container">
+        <h1>PrimeTrade AI</h1>
+        <p class="tagline">Smart Trading Platform</p>
+        <div class="button-panel">
+            <a href="/register" class="btn">Register</a>
+            <a href="/login" class="btn">Login</a>
+        </div>
+    </div>
+
+    <script>
+        (async () => {
+            const token = localStorage.getItem('token');
+            if (!token) return;
+            try {
+                const res = await fetch('/api/v1/auth/me', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (res.ok) window.location.href = '/dashboard';
+            } catch (_) { /* token invalid or network error – stay on home */ }
+        })();
+    </script>
+</body>
+</html>

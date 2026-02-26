@@ -1,0 +1,54 @@
+/* minimal light-blue theme */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e0f2ff;
+    color: #1e3a8a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+}
+
+.button-panel {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+}
+
+.button-panel .btn {
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: #3b82f6;
+    transition: background 0.2s ease;
+}
+
+.button-panel .btn:hover {
+    background: #2563eb;
+}
+
+@media(max-width:480px) {
+    .button-panel {
+        width: 100%;
+    }
+
+    .button-panel .btn {
+        width: 100%;
+    }
+}
